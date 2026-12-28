@@ -645,10 +645,28 @@ export default function App() {
             <p className="text-gray-400 mt-4 text-base sm:text-lg">Transparent pricing for every vehicle. Free pickup & drop within 5 km.</p>
           </div>
 
-          {/* Car price table */}
-          <div className="bg-white rounded-3xl overflow-hidden shadow-[0_0_40px_rgba(0,0,0,0.4)] border-4 border-gray-100 mb-10">
+          {/* Car prices: stacked cards on phones */}
+          <div className="sm:hidden space-y-3 mb-10">
+            {CAR_PRICES.map((row) => (
+              <div key={row.category} className="bg-white rounded-2xl p-4 shadow-lg">
+                <span className="block font-black text-lg text-black uppercase tracking-wide leading-tight">{row.category}</span>
+                <span className="block text-xs font-medium text-gray-500 mt-1">{row.examples}</span>
+                <div className="grid grid-cols-3 gap-2 mt-3 text-center">
+                  {[['Full Wash', row.full], ['Body Wash', row.body], ['Quick Wash', row.quick]].map(([label, price]) => (
+                    <div key={label} className="bg-gray-50 border border-gray-100 rounded-xl py-2">
+                      <span className="block text-[10px] font-bold text-gray-500 uppercase tracking-wider">{label}</span>
+                      <span className="block font-black text-xl text-black mt-0.5">₹{price}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Car price table: tablet and desktop */}
+          <div className="hidden sm:block bg-white rounded-3xl overflow-hidden shadow-[0_0_40px_rgba(0,0,0,0.4)] border-4 border-gray-100 mb-10">
             <div className="overflow-x-auto">
-              <table className="w-full text-center border-collapse min-w-[560px]">
+              <table className="w-full text-center border-collapse">
                 <thead>
                   <tr className="bg-white border-b-2 border-gray-200">
                     <th className="py-5 px-4 sm:px-6 text-black font-black text-base sm:text-lg uppercase tracking-wider text-left">Vehicle <br /><span className="text-sm text-gray-500 font-bold">Category</span></th>
