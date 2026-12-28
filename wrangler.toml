@@ -1,6 +1,10 @@
 name = "perfecto"
+main = "./worker/index.js"
 compatibility_date = "2024-01-01"
 compatibility_flags = ["nodejs_compat"]
 
 [assets]
 directory = "./dist"
+binding = "ASSETS"
+# Run the Worker before serving assets so the apex -> www redirect applies to every path
+run_worker_first = true
