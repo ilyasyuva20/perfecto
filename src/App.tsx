@@ -55,6 +55,7 @@ const AMENITIES = [
   { text: 'Aromatic Cafe Lounge with Workstations', icon: Coffee },
 ]
 
+const GOOGLE_REVIEWS_URL = 'https://maps.google.com/?q=The+Perfecto+Car+Wash+and+Cafe+Kakkanad'
 const WHATSAPP_URL = 'https://wa.me/919992225924?text=' + encodeURIComponent('Hi, I would like to book a wash at The Perfecto.')
 
 // Wash price list: Full Wash / Body Wash / Quick Wash
@@ -497,13 +498,22 @@ export default function App() {
               </div>
             </div>
 
-            {/* Quick testimonial overlay inside card */}
+            {/* Link to the real Google reviews */}
             <div className="h-px md:h-12 w-full md:w-px bg-gray-800/80" />
 
-            <div className="text-center md:text-right max-w-sm md:max-w-xs">
-              <span className="text-xs font-semibold text-cyan-400 uppercase tracking-wider block mb-1">Customer Sentiment</span>
-              <p className="text-sm text-gray-300 italic">"The detailing was absolute perfection, and having a freshly brewed cappuccino while I worked in their cozy workspace made the wait fly by!"</p>
-              <span className="text-[11px] font-bold text-gray-500 block mt-2">— Rohit K., Kochi Resident</span>
+            <div className="text-center md:text-right max-w-sm md:max-w-xs flex flex-col items-center md:items-end">
+              <span className="text-xs font-semibold text-cyan-400 uppercase tracking-wider block mb-1">What Our Customers Say</span>
+              <p className="text-sm text-gray-300">Read honest reviews from our customers in Kochi, straight from Google.</p>
+              <a
+                href={GOOGLE_REVIEWS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-gray-100 text-black font-bold rounded-xl transition-colors"
+              >
+                <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
+                <span>Read 74 Reviews on Google</span>
+                <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+              </a>
             </div>
 
           </div>
@@ -785,7 +795,7 @@ export default function App() {
                       <tr className="border-b border-gray-100 hover:bg-gray-50 transition-colors">
                         <td className="py-7 px-6 font-black text-xl text-left tracking-wide">HATCHBACK</td>
                         <td className="py-7 px-6 border-l border-gray-100 relative">
-                          <span className="block font-black text-3xl">499</span>
+                          <span className="block font-black text-3xl">500</span>
                           <span className="block text-[11px] font-bold text-gray-500 tracking-widest mt-1">PER WASH</span>
                         </td>
                         <td className="py-7 px-6 border-l border-gray-100 relative bg-gray-50/50">
@@ -801,7 +811,7 @@ export default function App() {
                       <tr className="border-b border-gray-100 hover:bg-gray-50 transition-colors">
                         <td className="py-7 px-6 font-black text-xl text-left leading-tight tracking-wide">SEDAN &<br />COMPACT SUV</td>
                         <td className="py-7 px-6 border-l border-gray-100 relative">
-                          <span className="block font-black text-3xl">549</span>
+                          <span className="block font-black text-3xl">550</span>
                           <span className="block text-[11px] font-bold text-gray-500 tracking-widest mt-1">PER WASH</span>
                         </td>
                         <td className="py-7 px-6 border-l border-gray-100 relative bg-gray-50/50">
@@ -817,7 +827,7 @@ export default function App() {
                       <tr className="border-b border-gray-100 hover:bg-gray-50 transition-colors">
                         <td className="py-7 px-6 font-black text-2xl text-left tracking-wide">SUV</td>
                         <td className="py-7 px-6 border-l border-gray-100 relative">
-                          <span className="block font-black text-3xl">599</span>
+                          <span className="block font-black text-3xl">600</span>
                           <span className="block text-[11px] font-bold text-gray-500 tracking-widest mt-1">PER WASH</span>
                         </td>
                         <td className="py-7 px-6 border-l border-gray-100 relative bg-gray-50/50">
@@ -833,7 +843,7 @@ export default function App() {
                       <tr className="hover:bg-gray-50 transition-colors">
                         <td className="py-7 px-6 font-black text-xl text-left tracking-wide">PREMIUM</td>
                         <td className="py-7 px-6 border-l border-gray-100 relative">
-                          <span className="block font-black text-3xl">699</span>
+                          <span className="block font-black text-3xl">700</span>
                           <span className="block text-[11px] font-bold text-gray-500 tracking-widest mt-1">PER WASH</span>
                         </td>
                         <td className="py-7 px-6 border-l border-gray-100 relative bg-gray-50/50">
@@ -1038,7 +1048,7 @@ export default function App() {
       <footer className="bg-gray-950 border-t border-gray-900 py-8 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <p className="text-sm text-gray-500">
-            &copy; 2026 The Perfecto. All rights reserved.
+            &copy; {new Date().getFullYear()} The Perfecto. All rights reserved.
           </p>
         </div>
       </footer>
