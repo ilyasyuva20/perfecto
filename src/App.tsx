@@ -26,7 +26,7 @@ const SERVICES = [
     icon: Droplets,
     description: 'A touchless pH-neutral active foam treatment designed to safely lift dirt without scratching your clear coat.',
     features: ['Triple-bucket grit guard method', 'Deep wheel barrel & tire cleaning', 'Warm air blowout for crevices', 'Spot-free water filtration rinse'],
-    price: '₹349 onwards',
+    price: '₹250 onwards',
     badge: 'Popular'
   },
   {
@@ -55,6 +55,45 @@ const AMENITIES = [
   { text: 'Aromatic Cafe Lounge with Workstations', icon: Coffee },
 ]
 
+const WHATSAPP_URL = 'https://wa.me/919992225924?text=' + encodeURIComponent('Hi, I would like to book a wash at The Perfecto.')
+
+// Wash price list: Full Wash / Body Wash / Quick Wash
+const CAR_PRICES = [
+  { category: 'Hatchback', examples: 'Alto, WagonR, Celerio, Swift', full: 500, body: 350, quick: 250 },
+  { category: 'Premium Hatchback', examples: 'Baleno, i20, Altroz', full: 550, body: 400, quick: 300 },
+  { category: 'Sedan', examples: 'Dzire, Amaze, Aura', full: 550, body: 400, quick: 300 },
+  { category: 'Premium Sedan', examples: 'Honda City, Verna', full: 600, body: 450, quick: 350 },
+  { category: 'SUV', examples: 'Creta, Seltos, Nexon', full: 600, body: 450, quick: 350 },
+  { category: 'MUV', examples: 'Ertiga, Carens, Innova', full: 650, body: 500, quick: 400 },
+  { category: 'Luxury / Premium SUV', examples: 'Fortuner, Endeavour, XUV700', full: 700, body: 550, quick: 450 },
+]
+
+const TWO_WHEELER_PRICES = [
+  {
+    category: 'Bike',
+    items: [
+      { name: 'Full Wash', price: 300 },
+      { name: 'Full Wash + Chain Lube', price: 350 },
+      { name: 'Water Wash', price: 150 },
+    ]
+  },
+  {
+    category: 'Scooter',
+    items: [
+      { name: 'Full Wash', price: 250 },
+      { name: 'Water Wash', price: 100 },
+    ]
+  }
+]
+
+function WhatsAppIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg>
+  )
+}
+
 const SLIDES = [
   {
     url: '/car_wash_foam.png',
@@ -74,8 +113,6 @@ export default function App() {
   const [selectedService, setSelectedService] = useState('wash')
   const [currentSlide, setCurrentSlide] = useState(0)
 
-  // Dynamic status: open daily 8:00 AM - 8:00 PM
-  const [isOpen, setIsOpen] = useState(true)
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -94,25 +131,6 @@ export default function App() {
     }
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  // Check if current time is between 8 AM and 8 PM Kochi time
-  useEffect(() => {
-    const checkOpenStatus = () => {
-      try {
-        // Kochi is UTC+5:30
-        const d = new Date()
-        const utc = d.getTime() + (d.getTimezoneOffset() * 60000)
-        const kochiTime = new Date(utc + (3600000 * 5.5))
-        const hours = kochiTime.getHours()
-        setIsOpen(hours >= 8 && hours < 20)
-      } catch (e) {
-        setIsOpen(true) // Fallback to true
-      }
-    }
-    checkOpenStatus()
-    const timer = setInterval(checkOpenStatus, 60000)
-    return () => clearInterval(timer)
   }, [])
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -179,6 +197,13 @@ export default function App() {
                 Services
               </a>
               <a
+                href="#prices"
+                onClick={(e) => handleLinkClick(e, 'prices')}
+                className="text-gray-300 hover:text-cyan-400 transition-colors duration-200"
+              >
+                Prices
+              </a>
+              <a
                 href="#monthly-plan"
                 onClick={(e) => handleLinkClick(e, 'monthly-plan')}
                 className="text-gray-300 hover:text-cyan-400 transition-colors duration-200"
@@ -207,7 +232,7 @@ export default function App() {
                 className="inline-flex items-center gap-2 px-6 py-2.5 font-bold rounded-full hover:scale-105 active:scale-95 transition-transform duration-200"
               >
                 <Phone className="w-4 h-4 fill-current" />
-                <span>Free Pickup & Drop</span>
+                <span>Free Pickup & Drop <span className="font-semibold opacity-80">(Within 5 km)</span></span>
               </motion.a>
             </div>
 
@@ -250,6 +275,13 @@ export default function App() {
                   Services
                 </a>
                 <a
+                  href="#prices"
+                  onClick={(e) => handleLinkClick(e, 'prices')}
+                  className="text-lg font-medium text-gray-300 hover:text-cyan-400 py-2 border-b border-gray-800/30 transition-colors"
+                >
+                  Prices
+                </a>
+                <a
                   href="#monthly-plan"
                   onClick={(e) => handleLinkClick(e, 'monthly-plan')}
                   className="text-lg font-medium text-gray-300 hover:text-cyan-400 py-2 border-b border-gray-800/30 transition-colors"
@@ -275,7 +307,7 @@ export default function App() {
                   className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 font-bold rounded-full active:scale-95 transition-transform duration-200"
                 >
                   <Phone className="w-4 h-4 fill-current" />
-                  <span>Free Pickup & Drop</span>
+                  <span>Free Pickup & Drop <span className="font-semibold opacity-80">(Within 5 km)</span></span>
                 </motion.a>
               </div>
             </motion.div>
@@ -449,7 +481,7 @@ export default function App() {
             {/* Google Rating Details */}
             <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
               <div className="bg-[#0B0F17] p-4 rounded-xl border border-gray-800/80 shadow-inner flex flex-col items-center">
-                <span className="text-4xl font-extrabold text-white">4.8</span>
+                <span className="text-4xl font-extrabold text-white">4.7</span>
                 <span className="text-xs font-semibold text-gray-500 uppercase tracking-widest mt-1">Google Score</span>
               </div>
               <div>
@@ -460,7 +492,7 @@ export default function App() {
                   <Star className="w-5 h-5 fill-current" />
                   <Star className="w-5 h-5 fill-current text-amber-400/80" />
                 </div>
-                <h3 className="text-lg font-bold text-white group-hover:text-cyan-400 transition-colors">Verified Google Business Reviews</h3>
+                <h3 className="text-lg font-bold text-white group-hover:text-cyan-400 transition-colors">74 Verified Google Reviews</h3>
                 <p className="text-sm text-gray-400 mt-0.5">Highly praised for meticulous foam wash attention and premium coffee selection.</p>
               </div>
             </div>
@@ -604,6 +636,63 @@ export default function App() {
         </div>
       </section>
 
+      {/* Wash Price List Section */}
+      <section id="prices" className="py-24 md:py-32 relative border-t border-gray-800/60">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
+            <h2 className="text-xs uppercase font-extrabold text-cyan-400 tracking-widest mb-3">Price List</h2>
+            <h3 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">Wash Rates</h3>
+            <p className="text-gray-400 mt-4 text-base sm:text-lg">Transparent pricing for every vehicle. Free pickup & drop within 5 km.</p>
+          </div>
+
+          {/* Car price table */}
+          <div className="bg-white rounded-3xl overflow-hidden shadow-[0_0_40px_rgba(0,0,0,0.4)] border-4 border-gray-100 mb-10">
+            <div className="overflow-x-auto">
+              <table className="w-full text-center border-collapse min-w-[560px]">
+                <thead>
+                  <tr className="bg-white border-b-2 border-gray-200">
+                    <th className="py-5 px-4 sm:px-6 text-black font-black text-base sm:text-lg uppercase tracking-wider text-left">Vehicle <br /><span className="text-sm text-gray-500 font-bold">Category</span></th>
+                    <th className="py-5 px-4 sm:px-6 text-black font-black text-base sm:text-lg uppercase tracking-wider">Full Wash</th>
+                    <th className="py-5 px-4 sm:px-6 text-black font-black text-base sm:text-lg uppercase tracking-wider">Body Wash</th>
+                    <th className="py-5 px-4 sm:px-6 text-black font-black text-base sm:text-lg uppercase tracking-wider">Quick Wash</th>
+                  </tr>
+                </thead>
+                <tbody className="text-black bg-white">
+                  {CAR_PRICES.map((row, idx) => (
+                    <tr key={row.category} className={`${idx < CAR_PRICES.length - 1 ? 'border-b border-gray-100' : ''} hover:bg-gray-50 transition-colors`}>
+                      <td className="py-5 px-4 sm:px-6 text-left">
+                        <span className="block font-black text-lg sm:text-xl uppercase tracking-wide leading-tight">{row.category}</span>
+                        <span className="block text-xs sm:text-sm font-medium text-gray-500 mt-1">{row.examples}</span>
+                      </td>
+                      <td className="py-5 px-4 sm:px-6 border-l border-gray-100 font-black text-2xl sm:text-3xl">₹{row.full}</td>
+                      <td className="py-5 px-4 sm:px-6 border-l border-gray-100 font-black text-2xl sm:text-3xl bg-gray-50/50">₹{row.body}</td>
+                      <td className="py-5 px-4 sm:px-6 border-l border-gray-100 font-black text-2xl sm:text-3xl">₹{row.quick}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Two-wheeler prices */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {TWO_WHEELER_PRICES.map((group) => (
+              <div key={group.category} className="bg-[#131A2A]/60 border border-gray-800 rounded-2xl p-6 sm:p-8">
+                <h4 className="text-2xl font-black text-white uppercase tracking-wide mb-5">{group.category}</h4>
+                <ul className="divide-y divide-gray-800">
+                  {group.items.map((item) => (
+                    <li key={item.name} className="flex items-center justify-between py-3">
+                      <span className="text-gray-300 font-medium">{item.name}</span>
+                      <span className="text-xl font-black text-white">₹{item.price}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Monthly Plans Section */}
       <section id="monthly-plan" className="py-24 md:py-32 relative bg-[#0B0F17] border-t border-gray-800/60 overflow-hidden">
         {/* Background Gradients */}
@@ -654,6 +743,7 @@ export default function App() {
                   <div className="text-center pr-2">
                     <span className="block text-base font-black text-white uppercase tracking-wider">Free</span>
                     <span className="block text-xs font-bold text-cyan-400 uppercase tracking-widest">Pickup & Drop</span>
+                    <span className="block text-[10px] font-semibold text-gray-400 tracking-wider mt-0.5">(Within 5 km)</span>
                   </div>
                 </motion.div>
               </div>
@@ -805,16 +895,13 @@ export default function App() {
                       <span className="text-sm font-bold text-gray-400 uppercase tracking-wider">Business Hours</span>
 
                       {/* Live Badge */}
-                      <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${isOpen
-                        ? 'bg-emerald-950/80 border-emerald-800/80 text-emerald-400'
-                        : 'bg-red-950/80 border-red-800/80 text-red-400'
-                        }`}>
-                        <span className={`w-2 h-2 rounded-full ${isOpen ? 'bg-emerald-400 pulse-emerald' : 'bg-red-400'}`} />
-                        {isOpen ? 'Open Now' : 'Closed'}
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border bg-emerald-950/80 border-emerald-800/80 text-emerald-400">
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 pulse-emerald" />
+                        Open Now
                       </span>
                     </div>
-                    <p className="text-white font-semibold text-lg mt-2">Open Daily: 8:00 AM - 8:00 PM</p>
-                    <p className="text-sm text-gray-400 mt-1">Cafe operations align with wash timings. Stop by anytime.</p>
+                    <p className="text-white font-semibold text-lg mt-2">Open 24 Hours</p>
+                    <p className="text-sm text-gray-400 mt-1">Open all day, every day. Stop by anytime.</p>
                   </div>
                 </motion.div>
 
@@ -859,6 +946,15 @@ export default function App() {
                       <ExternalLink className="w-4 h-4 text-cyan-400/70" />
                     </a>
                     <p className="text-sm text-gray-400 mt-1">Call to inquire about wait times or reserve a detail bay.</p>
+                    <a
+                      href={WHATSAPP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-[#25D366] hover:bg-[#1ebe5b] text-white font-bold rounded-lg transition-colors"
+                    >
+                      <WhatsAppIcon className="w-5 h-5" />
+                      <span>Chat on WhatsApp</span>
+                    </a>
                   </div>
                 </motion.div>
               </div>
@@ -908,6 +1004,17 @@ export default function App() {
 
         </div>
       </section>
+
+      {/* Floating WhatsApp Button */}
+      <a
+        href={WHATSAPP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with us on WhatsApp"
+        className="fixed bottom-5 right-5 z-50 flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg shadow-black/40 hover:scale-110 active:scale-95 transition-transform"
+      >
+        <WhatsAppIcon className="w-8 h-8" />
+      </a>
 
       {/* Footer Section */}
       <footer className="bg-gray-950 border-t border-gray-900 py-8 relative">
